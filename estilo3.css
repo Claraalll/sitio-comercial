@@ -1,0 +1,48 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e6f2ff; /* celeste muy claro */
+  color: #003366; /* azul oscuro */
+  margin: 0;
+  padding: 0;
+}
+
+header {
+    background-color: cornflowerblue; /* celeste */
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section.nosotros {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+section.nosotros h2,
+section.nosotros h3 {
+    color: cornflowerblue;
+}
+
+section.nosotros ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+iframe {
+    border-radius: 8px;
+    margin-top: 10px;
+}

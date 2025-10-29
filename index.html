@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videogames Store</title>
+    <link rel="stylesheet" href="estilo.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Videogames Store</h1>
+        <nav>
+        <a href="#">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="#" class="carrito">
+        <i class="fas fa-shopping-cart"></i> 
+        <span id="cart-count">0</span>
+      </a>
+        </nav>
+        <div id="carrito-panel" class="carrito-panel">
+  <h2>Tu carrito</h2>
+  <div id="carrito-items"></div>
+  <hr>
+  <div class="carrito-total">
+    <p>Total: $<span id="carrito-total">0</span></p>
+  </div>
+  <div class="metodos-pago">
+    <h3>Métodos de pago</h3>
+    <div class="iconos-pago">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-paypal"></i>
+      <i class="fas fa-credit-card"></i>
+      <i class="fas fa-university"></i>
+    </div>
+  </div>
+  <button id="btn-finalizar">Finalizar compra</button>
+</div>
+    </header>
+    <section>
+        <div class="card">
+            <img src="./img nuevas/minecraft.png" alt="">
+            <div class="card-titulo">
+                <h3>Minecraft</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$15.000</p>
+                <button onclick="agregarAlCarrito()">Comprar</button>
+            </div>
+        </div>
+              <div class="card">
+            <img src="./img nuevas/gtav.jpg" alt="">
+            <div class="card-titulo">
+                <h3>GTA V</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$10.500</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+              <div class="card">
+            <img src="./img nuevas/littlen.webp" alt="">
+            <div class="card-titulo">
+                <h3>Little Nightmares II</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$18.000</p>
+                <button>Comprar</button>
+            </div>
+            </div>
+              <div class="card">
+            <img src="./img nuevas/sailen.webp">
+            <div class="card-titulo">
+                <h3> Silent Hill </h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$18.000</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+    </section>
+     <section>
+        <div class="card">
+            <img src="./img nuevas/sombradelcoloso.jpg" alt="">
+            <div class="card-titulo">
+                <h3>Shadow of the colossus</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$10.000</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+              <div class="card">
+            <img src="./img nuevas/mortaloso.webp">
+            <div class="card-titulo">
+                <h3>Mortal kombat</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$15.500</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+              <div class="card">
+            <img src="./img nuevas/itsme.jpg" alt="">
+            <div class="card-titulo">
+                <h3>Mario Bros 64</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$18.000</p>
+                <button>Comprar</button>
+            </div>
+            </div>
+              <div class="card">
+            <img src="./img nuevas/nouu.webp" alt="">
+            <div class="card-titulo">
+                <h3>No, I'm not a human</h3>
+            </div>
+            <div class="card-descripcion">
+                <p>$15.000</p>
+                <button>Comprar</button>
+            </div>
+            
+            
+            
+        </div>
+    </section>
+    <footer>
+&copy; Video Games store. Clara y More
+<div class="social-icons">
+<a href="https://www.facebook.com/?locale=es_LA" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://x.com/?lang=es" target="_blank"><i class="fab fa-twitter"></i></a>
+<a href="https://ar.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+</footer>
+  <script>
+  let carrito = [];
+  let total = 0;
+
+  const cartIcon = document.querySelector('.carrito');
+  const cartPanel = document.getElementById('carrito-panel');
+  const cartCount = document.getElementById('cart-count');
+  const cartItems = document.getElementById('carrito-items');
+  const cartTotal = document.getElementById('carrito-total');
+
+  // 🛒 Mostrar / ocultar carrito
+  cartIcon.addEventListener('click', (e) => {
+    e.preventDefault();
+    cartPanel.classList.toggle('activo');
+  });
+
+  // 🎮 Agregar productos
+  document.querySelectorAll('.card').forEach(card => {
+    const button = card.querySelector('button');
+    button.addEventListener('click', () => {
+      const name = card.querySelector('h3').textContent;
+      const priceText = card.querySelector('p').textContent.replace('$', '').replace('.', '');
+      const price = parseFloat(priceText);
+      carrito.push({ name, price });
+      actualizarCarrito();
+    });
+  });
+
+  // 🧩 Actualizar carrito
+  function actualizarCarrito() {
+    cartItems.innerHTML = '';
+    total = 0;
+
+    carrito.forEach((item, index) => {
+      total += item.price;
+      const div = document.createElement('div');
+      div.classList.add('item-carrito');
+      div.innerHTML = `
+        <span>${item.name}</span>
+        <span>$${item.price.toLocaleString()}</span>
+        <i class="fas fa-trash eliminar-item" data-index="${index}"></i>
+      `;
+      cartItems.appendChild(div);
+    });
+
+    cartTotal.textContent = total.toLocaleString();
+    cartCount.textContent = carrito.length;
+
+    // Eliminar productos
+    document.querySelectorAll('.eliminar-item').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const i = e.target.dataset.index;
+        carrito.splice(i, 1);
+        actualizarCarrito();
+      });
+    });
+  }
+
+  // 🏁 Finalizar compra
+  document.getElementById('btn-finalizar').addEventListener('click', () => {
+    if (carrito.length === 0) {
+      alert('Tu carrito está vacío 😅');
+      return;
+    }
+    alert(`Compra finalizada. Total: $${total.toLocaleString()}\nMétodos de pago: Visa, MasterCard, Naranja, PayPal, etc.`);
+    carrito = [];
+    actualizarCarrito();
+    cartPanel.classList.remove('activo');
+  });
+</script>
+
+</body>
+</html>

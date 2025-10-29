@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: cornflowerblue;
+    padding: 20px;
+    font-size: 30px;
+}
+
+header h1 {
+    color: black;
+    font-size: 24px;
+    flex: 1 1 100%;
+    text-align: center;
+}
+
+header nav {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: rgb(60, 28, 28);
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+}
+
+section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid rgb(164, 164, 164);
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 2px 2px 4px rgb(137, 137, 137);
+    background-color: white;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.card-titulo {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.card-descripcion {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.card-descripcion button {
+    padding: 10px 20px;
+    background-color: rgb(108, 233, 160);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card-descripcion button:hover {
+    background-color: rgb(90, 200, 140);
+}
+
+/* Media Queries */
+@media (min-width: 600px) {
+    .card {
+        width: 45%;
+    }
+}
+
+@media (min-width: 900px) {
+    .card {
+        width: 30%;
+    }
+
+    header {
+        flex-wrap: nowrap;
+    }
+
+    header h1 {
+        flex: unset;
+        text-align: left;
+        font-size: 32px;
+    }
+
+    header nav {
+        flex: unset;
+        margin-top: 0;
+    }
+}
+footer{
+    text-align: center;
+    padding: 10px;
+
+background-color: cornflowerblue;
+color: rgb(42, 52, 179);
+font-size: 14px;
+}
+.fab{
+margin: 0 10px;
+color: rgb(42, 52, 179);
+font-size: 20px;
+}
+.fab:hover{
+    color: white;
+    transition: all 0.1s ease-in-out;
+}
+
+/* 🛒 Panel del carrito */
+.carrito {
+  position: relative;
+}
+
+.carrito-panel {
+  position: fixed;
+  top: 80px;
+  right: -400px;
+  width: 320px;
+  background: #f9f9f9;
+  border-left: 3px solid cornflowerblue;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  height: 80vh;
+  overflow-y: auto;
+  border-radius: 10px 0 0 10px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.carrito-panel.activo {
+  right: 10px;
+}
+
+.carrito-panel h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+#carrito-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.item-carrito span {
+  font-size: 14px;
+}
+
+.eliminar-item {
+  color: red;
+  cursor: pointer;
+}
+
+.carrito-total {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.metodos-pago {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.iconos-pago i {
+  font-size: 24px;
+  margin: 5px;
+  color: cornflowerblue;
+}
+
+#btn-finalizar {
+  margin-top: 15px;
+  width: 100%;
+  background-color: rgb(108, 233, 160);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+#btn-finalizar:hover {
+  background-color: rgb(90, 200, 140);
+  transform: scale(1.05);
+}
